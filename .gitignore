@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.tmp/
+.tmp_docx/
+.npm-cache/
+server/data/*.jsonl
+server/data/user-questions.json
+server/data/user-knowledge.json
+server/data/user-specs.json
+server/data/accounts/
+*.log

@@ -1,0 +1,12 @@
+node_modules
+dist
+.git
+.gitignore
+docs
+scripts
+server/data
+.tmp
+.tmp_docx
+.npm-cache
+*.log
+启动游戏.bat

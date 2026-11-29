@@ -1,0 +1,167 @@
+{
+  "schemaVersion": 1,
+  "type": "ai-learning-bank",
+  "exportedAt": "2026-11-28T00:00:00.000Z",
+  "knowledge": [
+    {
+      "moduleId": "99",
+      "moduleName": "示例知识球 · 浏览器事件循环",
+      "order": 101,
+      "builtin": false,
+      "summary": "导入后可在题库工坊与知识展厅看到这颗自建知识球，用来练习自建题目与题单。",
+      "points": [
+        {
+          "id": "99.1",
+          "name": "宏任务与微任务",
+          "summary": "事件循环每轮先执行一个宏任务，再清空当前全部微任务，然后才进入下一轮。",
+          "bullets": [
+            "宏任务：script 整体、setTimeout、setInterval、I/O、UI 事件",
+            "微任务：Promise.then、queueMicrotask、MutationObserver",
+            "await 后面的代码等价于 then 回调，会进入微任务队列"
+          ],
+          "pitfalls": [
+            "setTimeout(fn, 0) 不会立刻执行，仍要等当前微任务清空",
+            "微任务里再产生微任务，也会在本轮继续清空"
+          ],
+          "snippet": "console.log('1')\nsetTimeout(() => console.log('2'))\nPromise.resolve().then(() => console.log('3'))\nconsole.log('4')\n// 输出：1 → 4 → 3 → 2",
+          "lang": "js",
+          "examples": [
+            "sample-99-choice"
+          ]
+        },
+        {
+          "id": "99.2",
+          "name": "async 与 await 的暂停点",
+          "summary": "async 函数同步执行到第一个 await 才暂停，后续代码进入微任务队列。",
+          "bullets": [
+            "await 右侧的 Promise 会先求值",
+            "暂停点之后的代码相当于 then 回调",
+            "async 函数总是返回 Promise"
+          ],
+          "pitfalls": [
+            "把 await 之后的内容当成同步代码会导致执行顺序判断错误"
+          ],
+          "snippet": "async function f() {\n  console.log('A')\n  await null\n  console.log('B')\n}\nf()\nconsole.log('C')\n// 输出：A → C → B",
+          "lang": "js",
+          "examples": [
+            "sample-99-fill"
+          ]
+        }
+      ]
+    }
+  ],
+  "userPoints": [],
+  "questions": [
+    {
+      "id": "sample-99-choice",
+      "schemaVersion": 1,
+      "source": "user",
+      "type": "choice",
+      "module": "99",
+      "points": [
+        "99.1"
+      ],
+      "difficulty": 2,
+      "stem": "浏览器事件循环中，关于微任务的说法正确的是？",
+      "options": [
+        {
+          "id": "a",
+          "text": "每次宏任务结束后，会先清空当前微任务队列",
+          "code": false
+        },
+        {
+          "id": "b",
+          "text": "微任务会在下一个宏任务之后才执行",
+          "code": false
+        },
+        {
+          "id": "c",
+          "text": "setTimeout 的回调属于微任务",
+          "code": false
+        },
+        {
+          "id": "d",
+          "text": "微任务只能通过 Promise 创建",
+          "code": false
+        }
+      ],
+      "answer": "a",
+      "explain": "每轮事件循环执行一个宏任务后，会把微任务队列全部清空，然后才取下一个宏任务。setTimeout 是宏任务，微任务还可以用 queueMicrotask 创建。",
+      "tags": [
+        "示例",
+        "事件循环"
+      ],
+      "author": "示例题库",
+      "createdAt": 1795852800000,
+      "updatedAt": 1795852800000,
+      "codeBlock": ""
+    },
+    {
+      "id": "sample-99-fill",
+      "schemaVersion": 1,
+      "source": "user",
+      "type": "fill",
+      "module": "99",
+      "points": [
+        "99.2"
+      ],
+      "difficulty": 2,
+      "stem": "async 函数在遇到 await 之前会{{1}}执行；await 之后的代码会进入{{2}}队列。",
+      "blanks": [
+        {
+          "id": 1,
+          "accept": [
+            "同步",
+            "立即"
+          ],
+          "placeholder": "填执行方式"
+        },
+        {
+          "id": 2,
+          "accept": [
+            "微任务",
+            "microtask"
+          ],
+          "placeholder": "填队列名称"
+        }
+      ],
+      "explain": "async 函数调用后同步执行到第一个 await；await 后面的内容被包装成回调，进入微任务队列。",
+      "tags": [
+        "示例",
+        "async"
+      ],
+      "author": "示例题库",
+      "createdAt": 1795852800000,
+      "updatedAt": 1795852800000,
+      "codeBlock": ""
+    }
+  ],
+  "specs": [
+    {
+      "id": "spec-sample-99",
+      "schemaVersion": 1,
+      "title": "示例练习 · 事件循环两题",
+      "target": "practice",
+      "scope": {
+        "modules": [
+          "99"
+        ],
+        "points": []
+      },
+      "types": [
+        "choice",
+        "fill"
+      ],
+      "source": "all",
+      "count": 2,
+      "questionIds": [
+        "sample-99-choice",
+        "sample-99-fill"
+      ],
+      "difficulty": "mixed",
+      "order": "fixed",
+      "createdAt": 1795852800000,
+      "updatedAt": 1795852800000
+    }
+  ]
+}
